@@ -52,3 +52,15 @@
   prerelease=false; `gh repo view` shows homepage + 8 topics; release exe
   bundle cold-tested earlier in this session.
 - Next: none.
+
+### 2026-12-29 — session 1: CI green
+
+- Goal: make the GitHub Actions workflow pass without ffmpeg on the unit job.
+- Done: `shrink()` now validates `--max-bytes` and the input path before
+  requiring ffmpeg/ffprobe, so usage errors are reported plainly on a machine
+  with no tools installed. Commit `76dec8a`.
+- Verified: `cargo fmt --all -- --check`, `cargo clippy --all-targets -- -D
+  warnings`, `cargo test --all-targets`; GitHub Actions run `52568071258`
+  passed all four jobs (Quality and docs, Engine tests, Desktop app, CLI
+  shrink).
+- Next: none.
