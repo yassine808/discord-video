@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+target/
+dist/
+release/
+.stage/
+node_modules/
+*.log
+*.spec
+*.part.mp4
+
+# never commit recordings, fixtures, outputs or bundled ffmpeg
+recovery/
+video test/
+*.mp4
+*.mov
+*.m4v
+*.m4a
+*.mka
+*.mkv
+*.webm
+*.avi
+
+# the app icon ships with the repo, not as build output
+!build/
+!build/icon.ico
+!build/icon.png
+
+# Rust binaries live under src/bin; some global ignore lists treat bin/ as output
+!src/bin/

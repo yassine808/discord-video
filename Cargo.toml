@@ -1,0 +1,45 @@
+[package]
+name = "discord-video"
+version = "1.0.0"
+edition = "2021"
+description = "Shrink any video under Discord's 20 MB limit and trim it first — Rust + WebView2 desktop app and CLI"
+license = "MIT"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "discord_video"
+path = "src/lib.rs"
+
+[[bin]]
+name = "discord-video"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "discord-video-desktop"
+path = "src/bin/desktop/main.rs"
+
+[features]
+default = []
+# Embed the ffmpeg/ffprobe build from recovery/tools/ff in the desktop exe so a
+# single Discord-Video.exe works on machines with no ffmpeg installed.
+bundle-ffmpeg = []
+
+[dependencies]
+serde_json = { version = "1.0", features = ["preserve_order"] }
+tao = "0.38"
+wry = { version = "0.58", features = ["devtools"] }
+rfd = { version = "0.18", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+png = "0.18"

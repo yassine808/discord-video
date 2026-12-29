@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-ok="1">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; media-src http://127.0.0.1:* blob:; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>discord-video</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="mark"></div>discord-video</div>
+      <span id="version"></span>
+    </header>
+
+    <main id="home" data-state="idle">
+      <div class="col">
+        <h1>Fit it under 20 MB.</h1>
+        <p class="lede">Trim the good part, then save a Discord-ready MP4.</p>
+
+        <ol class="how" id="how">
+          <li>Drop your video</li>
+          <li>Trim the part to keep</li>
+          <li>Shrink &amp; save under 20 MB</li>
+        </ol>
+        <p class="safe" id="safe">Your original is never modified.</p>
+
+        <div class="preview home-preview" id="home-preview" hidden>
+          <video id="home-video" controls preload="metadata" playsinline></video>
+          <span class="preview-cap" id="home-preview-cap">Preview - selected video</span>
+        </div>
+
+        <div class="editor" id="trim-editor" hidden>
+          <div class="timeline" id="timeline" role="group" aria-label="Trim range">
+            <div class="tl-ticks" id="tl-ticks-base" aria-hidden="true"></div>
+            <div class="tl-ticks tl-ticks-ok" id="tl-ticks-ok" aria-hidden="true"></div>
+            <div class="tl-dim" id="tl-dim-left" aria-hidden="true"></div>
+            <div class="tl-dim" id="tl-dim-right" aria-hidden="true"></div>
+            <div class="tl-sel" id="tl-sel" aria-hidden="true"></div>
+            <div class="tl-playhead" id="tl-playhead" aria-hidden="true"></div>
+            <button type="button" class="tl-handle" id="handle-start" aria-label="Trim start" title="Drag trim start"></button>
+            <button type="button" class="tl-handle" id="handle-end" aria-label="Trim end" title="Drag trim end"></button>
+          </div>
+          <div class="tl-scale" aria-hidden="true">
+            <span id="tl-zero">0:00.0</span>
+            <span id="tl-mid">0:00.0</span>
+            <span id="tl-total">0:00.0</span>
+          </div>
+          <div class="trim-row">
+            <label class="field" for="start-time"><span>Start</span>
+              <input id="start-time" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0:00.00">
+            </label>
+            <label class="field" for="end-time"><span>End</span>
+              <input id="end-time" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0:00.00">
+            </label>
+            <div class="keep"><span>Keep</span><b id="keep-duration">0:00.0</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="notice" id="note" hidden></div>
+
+        <form id="shrink-form" method="post" action="#">
+          <div class="zone" id="zone" data-state="idle">
+            <div class="v v-idle">
+              <p class="big">Drop a video</p>
+              <p class="sub">or <button type="button" class="link" id="browse">browse files</button> &nbsp;&middot;&nbsp; MP4, MOV, MKV, WebM, M4V, AVI</p>
+            </div>
+
+            <div class="v v-ready">
+              <p class="big" id="name"></p>
+              <p class="sub" id="meta"></p>
+              <p class="sub save-line">Saves beside it as <b id="out"></b></p>
+              <div class="ready-actions">
+                <button type="submit" class="btn" id="go" disabled>Shrink &amp; save</button>
+                <button type="button" class="link" id="clear">Clear</button>
+              </div>
+            </div>
+
+            <div class="v v-work">
+              <div class="work-head">
+                <p class="big">Shrinking</p>
+                <span class="pct" id="work-pct">0%</span>
+              </div>
+              <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
+              <p class="work-msg" id="work-msg">Starting&hellip;</p>
+              <ol class="steps" id="steps"></ol>
+              <button type="button" class="link cancel" id="cancel">Cancel</button>
+            </div>
+
+            <div class="strip" id="strip" aria-hidden="true"></div>
+            <label class="sr-only" for="file">Video to shrink</label>
+            <input type="file" id="file" accept=".mp4,.mov,.mkv,.webm,.m4v,.avi,video/*" hidden>
+          </div>
+
+          <div class="alt">
+            <label for="video_path">Or paste path</label>
+            <input class="path" type="text" id="video_path" name="video_path" value=""
+                   placeholder="D:\Videos\clip.mov" autocomplete="off" spellcheck="false">
+            <button type="button" class="link" id="use-sample" data-path="" hidden>Sample</button>
+          </div>
+
+          <p class="limits">2-pass H.264 + AAC MP4 &middot; 20 MB hard cap &middot; original untouched<br>
+             Runs at below-normal priority with 2 threads, no GPU.</p>
+        </form>
+      </div>
+    </main>
+
+    <main class="res" id="result" hidden>
+      <div class="col">
+        <div class="chip" id="res-chip">Under 20 MB</div>
+        <h1 id="res-title">Discord-ready video saved.</h1>
+        <p class="lede" id="res-name"></p>
+
+        <div class="notice" id="res-warning" hidden></div>
+
+        <div class="strip" id="res-strip" aria-hidden="true"></div>
+        <div class="legend" id="res-legend">
+          <span>Trimmed <b id="res-trimmed"></b></span>
+          <span>Kept <b id="res-kept"></b></span>
+        </div>
+
+        <div class="stats" id="res-stats">
+          <div class="stat"><div class="v2" id="res-size"></div><div class="k" id="res-size-label">Final size / 20 MB max</div></div>
+          <div class="stat"><div class="v2" id="res-reduction"></div><div class="k">Smaller than original</div></div>
+          <div class="stat"><div class="v2" id="res-duration"></div><div class="k">Kept duration</div></div>
+        </div>
+
+        <details id="res-details">
+          <summary>How it was verified</summary>
+          <ul id="res-evidence"></ul>
+        </details>
+
+        <div class="preview res-preview" id="res-preview-wrap" hidden>
+          <video id="res-video" controls preload="metadata" playsinline></video>
+          <span class="preview-cap">Preview - final MP4</span>
+        </div>
+      </div>
+
+      <div class="col">
+        <div id="res-files-wrap">
+          <h2>Saved file</h2>
+          <div class="files" id="res-files"></div>
+          <p class="help"><span id="res-note"></span> <code id="res-dir"></code></p>
+        </div>
+
+        <p class="caveat" id="res-caveat"></p>
+
+        <a class="btn" href="#" id="res-again">Shrink another</a>
+      </div>
+    </main>
+  </div>
+
+  <template id="file-template">
+    <div class="file">
+      <div class="fh"><b class="file-label"></b><span class="file-size"></span></div>
+      <p class="fn"></p>
+      <div class="row">
+        <input class="path" type="text" readonly aria-label="Saved file path">
+        <button type="button" class="open">Open</button>
+        <button type="button" class="copy">Copy</button>
+        <button type="button" class="folder">Folder</button>
+      </div>
+      <p class="fd"></p>
+    </div>
+  </template>
+
+  <script src="bridge.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
