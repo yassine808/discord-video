@@ -78,4 +78,7 @@ Portable ffmpeg lives in ignored `recovery/tools/ff/<build>/bin/`; the
 
 - Goal: ship `discord-video` v1.0.0 — shrink any video under 20 MB and trim it
   in the same Rust + WebView2 design as NVIDIA-Fix.
-- Status: in progress (see `progress.md` and `plan.md`).
+- Status: shipped — Rust engine + CLI, WebView2 desktop app with in-app
+  preview and trim timeline, bundled ffmpeg, E2E/smoke tests green, GitHub
+  release `v1.0.0` published with `Discord-Video-1.0.0.exe` and screenshots
+  (see `progress.md` and `plan.md`).

@@ -65,15 +65,15 @@ flowchart LR
       `.gitignore`, license, icon, portable ffmpeg in ignored `recovery/`.
 - [x] 2. Engine: `plan`, `probe`, `output`, `process`, `tools` (streaming
       progress, cancellation, BelowNormal, 2 threads), `cli`.
-- [x] 3. Tests: Rust unit tests for planning/trim/retry; Rust integration test
-      with real ffmpeg; Python CLI E2E (`scripts/ci_e2e.py`).
+- [x] 3. Tests: Rust unit/integration tests for planning/trim/retry/errors;
+      real ffmpeg covered by Python CLI E2E (`scripts/ci_e2e.py`).
 - [x] 4. Desktop host: WebView2 window, IPC, preview server, bundled ffmpeg,
       open/copy/folder actions.
 - [x] 5. UI: same design as NVIDIA-Fix with preview, dual-handle timeline,
       time inputs, progress/cancel, result page with file preview and card.
 - [x] 6. Build + verify: fmt, clippy, cargo test, ci_e2e, UI smoke on real
       window (including handle drag + output size check), bundled exe cold test.
-- [ ] 7. Public release: README, CHANGELOG, LICENSE, CI workflow, screenshots,
+- [x] 7. Public release: README, CHANGELOG, LICENSE, CI workflow, screenshots,
       commit, push `main`, tag `v1.0.0`, GitHub release with exe + screenshots,
       repo description/topics/homepage.
 
@@ -94,10 +94,10 @@ flowchart LR
 
 ## Release checklist
 
-- [ ] `README.md` with download badge, screenshots, how it works, CLI, honest
+- [x] `README.md` with download badge, screenshots, how it works, CLI, honest
       limits, build-from-source.
-- [ ] `CHANGELOG.md` 1.0.0, `LICENSE` MIT, `.github/workflows/ci.yml`.
-- [ ] `docs/screenshots/home.png` + `result.png` from the real window.
-- [ ] `release/Discord-Video-1.0.0.exe` built with bundled ffmpeg.
-- [ ] Explicit-file commit, push `main`, tag `v1.0.0`, GitHub release assets
+- [x] `CHANGELOG.md` 1.0.0, `LICENSE` MIT, `.github/workflows/ci.yml`.
+- [x] `docs/screenshots/home.png` + `result.png` from the real window.
+- [x] `release/Discord-Video-1.0.0.exe` built with bundled ffmpeg.
+- [x] Explicit-file commit, push `main`, tag `v1.0.0`, GitHub release assets
       (exe + screenshots), repo description/topics/homepage check.
