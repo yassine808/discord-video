@@ -405,7 +405,6 @@ fn duration_tolerance(fps: f64) -> f64 {
 pub fn shrink(input: &str, options: ShrinkOptions) -> Result<Value> {
     let started = Instant::now();
     let progress = &options.progress;
-    tools::ensure_tools()?;
 
     let max_bytes = options.max_bytes.unwrap_or(HARD_LIMIT_BYTES);
     if max_bytes == 0 {
@@ -436,6 +435,9 @@ pub fn shrink(input: &str, options: ShrinkOptions) -> Result<Value> {
         )));
     }
     cancel::check()?;
+    // Validate arguments and the input path before requiring ffmpeg/ffprobe,
+    // so bad usage is reported the same way on a PC without the tools.
+    tools::ensure_tools()?;
     let media = probe::probe_media(&input_path)?;
     let trim = plan::resolve_trim(options.start, options.end, media.duration)?;
     let source_spec = SourceSpec::from_media(&media);
